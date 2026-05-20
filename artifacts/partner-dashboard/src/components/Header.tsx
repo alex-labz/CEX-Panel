@@ -9,7 +9,11 @@ const navItems = [
   { label: "Кампании", active: false, badge: "Новинка", hasDropdown: true },
 ];
 
-export default function Header() {
+interface Props {
+  onSwitch: () => void;
+}
+
+export default function Header({ onSwitch }: Props) {
   return (
     <header style={{
       backgroundColor: "#ffffff",
@@ -28,14 +32,17 @@ export default function Header() {
         height: 52,
       }}>
         {/* Brand */}
-        <div style={{
-          display: "flex",
-          alignItems: "center",
-          paddingRight: 20,
-          borderRight: "1px solid #e8e8e8",
-          marginRight: 8,
-          height: "100%",
-        }}>
+        <div
+          onClick={onSwitch}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            paddingRight: 20,
+            borderRight: "1px solid #e8e8e8",
+            marginRight: 8,
+            height: "100%",
+            cursor: "pointer",
+          }}>
           <span style={{
             fontSize: 16,
             fontWeight: 700,
