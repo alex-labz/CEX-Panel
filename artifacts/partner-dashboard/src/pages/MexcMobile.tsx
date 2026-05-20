@@ -111,7 +111,7 @@ export default function MexcMobile({ onSwitch }: Props) {
             onChange={(v) => setMexc("totalCommissions", v)}
             daily={m.dailyChangeCommissions}
             onDailyChange={(v) => setMexc("dailyChangeCommissions", v)}
-            sparkPoints={[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+            sparkPoints={m.totalCommissionsHistory}
           />
           <DarkCard
             icon={<Users size={15} color="#666" />}
@@ -120,7 +120,7 @@ export default function MexcMobile({ onSwitch }: Props) {
             onChange={(v) => setMexc("referrals", v)}
             daily={m.dailyChangeReferrals}
             onDailyChange={(v) => setMexc("dailyChangeReferrals", v)}
-            sparkPoints={[2,2,2,2,3,5,8,10,10,10,10,9,8,7,6,5,4,3,2,2]}
+            sparkPoints={m.referralsHistory}
           />
           <DarkCard
             icon={<ArrowUpDown size={15} color="#666" />}
@@ -129,7 +129,7 @@ export default function MexcMobile({ onSwitch }: Props) {
             onChange={(v) => setMexc("tradingUsers", v)}
             daily={m.dailyChangeTradingUsers}
             onDailyChange={(v) => setMexc("dailyChangeTradingUsers", v)}
-            sparkPoints={[1,1,1,2,2,3,8,10,10,10,10,10,9,8,8,7,6,5,4,3]}
+            sparkPoints={m.tradingUsersHistory}
           />
         </div>
 

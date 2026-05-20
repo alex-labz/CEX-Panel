@@ -61,6 +61,9 @@ interface MexcData {
   tradingUsers: string;
   dailyChangeTradingUsers: string;
   commissionsValue: string;
+  totalCommissionsHistory: number[];
+  referralsHistory: number[];
+  tradingUsersHistory: number[];
 }
 
 interface AppData {
@@ -139,6 +142,9 @@ const defaultData: AppData = {
     tradingUsers: "0",
     dailyChangeTradingUsers: "+0",
     commissionsValue: "0",
+    totalCommissionsHistory: [0],
+    referralsHistory: [0],
+    tradingUsersHistory: [0],
   },
 };
 
@@ -202,9 +208,24 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const HISTORY_MAX = 20;
+  const HISTORY_KEYS: Partial<Record<keyof MexcData, keyof MexcData>> = {
+    totalCommissions: "totalCommissionsHistory",
+    referrals: "referralsHistory",
+    tradingUsers: "tradingUsersHistory",
+  };
+
   const setMexc = (key: keyof MexcData, value: string) => {
     setData((prev) => {
-      const next = { ...prev, mexc: { ...prev.mexc, [key]: value } };
+      const histKey = HISTORY_KEYS[key] as keyof MexcData | undefined;
+      let mexc = { ...prev.mexc, [key]: value };
+      if (histKey) {
+        const num = parseFloat(value.replace(/[, ]/g, "").replace(",", ".")) || 0;
+        const prev_hist = (prev.mexc[histKey] as number[]) ?? [];
+        const next_hist = [...prev_hist, num].slice(-HISTORY_MAX);
+        mexc = { ...mexc, [histKey]: next_hist };
+      }
+      const next = { ...prev, mexc };
       persist(next);
       return next;
     });
