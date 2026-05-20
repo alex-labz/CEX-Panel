@@ -84,15 +84,9 @@ export default function BybitMain() {
         <div style={{ borderTop: "1px solid #f0f0f0", paddingTop: 16 }}>
           <div style={{ fontSize: 13, fontWeight: 600, color: "#1a1a1a", marginBottom: 12 }}>Recent Transactions</div>
           {b.transactions.map((tx) => (
-            <div key={tx.id} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-              <div style={{
-                width: 22, height: 22, borderRadius: "50%", backgroundColor: tx.iconColor,
-                flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
-              }}>
-                <span style={{ color: "#fff", fontSize: 11, fontWeight: 700 }}>{tx.sign}</span>
-              </div>
+            <div key={tx.id} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 13, color: "#333", flex: 1, flexWrap: "wrap" }}>
-                <span style={{ color: tx.sign === "+" ? "#1a9e47" : "#888" }}>{tx.sign}</span>
+                <span style={{ color: tx.sign === "+" ? "#1a9e47" : "#888", fontWeight: 600 }}>{tx.sign}</span>
                 <EditableField value={tx.amount} onChange={(v) => updateBybitTransaction(tx.id, "amount", v)}
                   style={{ fontSize: 13, color: "#1a1a1a", fontWeight: 500 }}
                   inputStyle={{ fontSize: 13, fontWeight: 500 }} />
