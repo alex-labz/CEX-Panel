@@ -1,10 +1,14 @@
 import { useState } from "react";
-import { Calendar, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import EditableField from "../EditableField";
+import { useAppData } from "../../context/DataContext";
 
 const timePeriods = ["24H", "7D", "1M", "1Y", "All"];
 
 export default function BybitMain() {
   const [activePeriod, setActivePeriod] = useState("1M");
+  const { data, setBybit } = useAppData();
+  const b = data.bybit;
 
   return (
     <main style={{
@@ -23,13 +27,24 @@ export default function BybitMain() {
         border: "1px solid #e8e8e8",
         padding: "20px 24px",
       }}>
-        {/* Title + period */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 4 }}>
           <div>
-            <h2 style={{ fontSize: 15, fontWeight: 700, color: "#1a1a1a", marginBottom: 4 }}>Account Overview</h2>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "#888" }}>
-              <span>Data from 2026-02-18 - 2026-03-17</span>
-              <Calendar size={13} color="#aaa" />
+            <h2 style={{ fontSize: 15, fontWeight: 700, color: "#1a1a1a", marginBottom: 6 }}>Account Overview</h2>
+            <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, color: "#888" }}>
+              <span>Data from&nbsp;</span>
+              <EditableField
+                value={b.dateFrom}
+                onChange={(v) => setBybit("dateFrom", v)}
+                style={{ fontSize: 12, color: "#888" }}
+                inputStyle={{ fontSize: 12, color: "#888" }}
+              />
+              <span>&nbsp;-&nbsp;</span>
+              <EditableField
+                value={b.dateTo}
+                onChange={(v) => setBybit("dateTo", v)}
+                style={{ fontSize: 12, color: "#888" }}
+                inputStyle={{ fontSize: 12, color: "#888" }}
+              />
             </div>
           </div>
           <div style={{ display: "flex", gap: 2 }}>
@@ -53,17 +68,33 @@ export default function BybitMain() {
           </div>
         </div>
 
-        {/* Stats grid */}
         <div style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           gap: 24,
           marginTop: 24,
         }}>
-          <StatRow label="No. of Sign-ups" value="2025" />
-          <StatRow label="Clients' Trading Volume" value="81,485,255.3" suffix="USDT" />
-          <StatRow label="No. of First Time Deposits" value="998" />
-          <StatRow label="Clients Who Traded" value="1678" />
+          <StatRow
+            label="No. of Sign-ups"
+            value={b.signups}
+            onChange={(v) => setBybit("signups", v)}
+          />
+          <StatRow
+            label="Clients' Trading Volume"
+            value={b.tradingVolume}
+            suffix="USDT"
+            onChange={(v) => setBybit("tradingVolume", v)}
+          />
+          <StatRow
+            label="No. of First Time Deposits"
+            value={b.firstDeposits}
+            onChange={(v) => setBybit("firstDeposits", v)}
+          />
+          <StatRow
+            label="Clients Who Traded"
+            value={b.clientsTraded}
+            onChange={(v) => setBybit("clientsTraded", v)}
+          />
         </div>
       </div>
 
@@ -78,10 +109,15 @@ export default function BybitMain() {
         <h2 style={{ fontSize: 15, fontWeight: 700, color: "#1a1a1a", marginBottom: 20 }}>Account Balance</h2>
         <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 4 }}>
           <span style={{ fontSize: 13, color: "#888" }}>≈</span>
-          <span style={{ fontSize: 32, fontWeight: 700, color: "#1a1a1a" }}>0</span>
+          <EditableField
+            value={b.balance}
+            onChange={(v) => setBybit("balance", v)}
+            style={{ fontSize: 32, fontWeight: 700, color: "#1a1a1a", lineHeight: 1 }}
+            inputStyle={{ fontSize: 32, fontWeight: 700, color: "#1a1a1a" }}
+          />
           <span style={{ fontSize: 14, color: "#888", fontWeight: 500 }}>USDT</span>
         </div>
-        <div style={{ fontSize: 12, color: "#aaa", marginBottom: 24 }}>≈ 0 USDT pending</div>
+        <div style={{ fontSize: 12, color: "#aaa", marginBottom: 24 }}>≈ {b.balance} USDT pending</div>
 
         <div style={{ borderTop: "1px solid #f0f0f0", paddingTop: 16 }}>
           <div style={{ fontSize: 13, fontWeight: 600, color: "#1a1a1a", marginBottom: 16 }}>Recent Transactions</div>
@@ -107,7 +143,24 @@ export default function BybitMain() {
         <div style={{ display: "flex", alignItems: "flex-end", gap: 24 }}>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 12, color: "#aaa", marginBottom: 6, fontWeight: 500 }}>Referral Code</div>
-            <div style={{ fontSize: 28, fontWeight: 800, color: "#1a1a1a", letterSpacing: "0.02em" }}>ORYB4QN</div>
+            <EditableField
+              value={b.referralCode}
+              onChange={(v) => setBybit("referralCode", v)}
+              style={{
+                fontSize: 28,
+                fontWeight: 800,
+                color: "#1a1a1a",
+                letterSpacing: "0.02em",
+                display: "block",
+              }}
+              inputStyle={{
+                fontSize: 28,
+                fontWeight: 800,
+                color: "#1a1a1a",
+                letterSpacing: "0.02em",
+                textTransform: "uppercase",
+              }}
+            />
           </div>
           <button style={{
             padding: "10px 24px",
@@ -127,7 +180,12 @@ export default function BybitMain() {
             Referral Link(My Sign-Up Page)
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 14, color: "#1a1a1a" }}>https://partner.bybit.com/b/ORYB...</span>
+            <EditableField
+              value={b.referralLink}
+              onChange={(v) => setBybit("referralLink", v)}
+              style={{ fontSize: 14, color: "#1a1a1a" }}
+              inputStyle={{ fontSize: 14, color: "#1a1a1a" }}
+            />
             <ArrowRight size={16} color="#888" />
           </div>
         </div>
@@ -144,23 +202,55 @@ export default function BybitMain() {
 
         <div style={{ marginBottom: 14 }}>
           <span style={{ fontSize: 14, color: "#555" }}>Profits From Your Clients' Trades: </span>
-          <span style={{ fontSize: 14, fontWeight: 600, color: "#f7931a" }}>35%</span>
+          <EditableField
+            value={b.commissionProfits}
+            onChange={(v) => setBybit("commissionProfits", v)}
+            style={{ fontSize: 14, fontWeight: 600, color: "#f7931a" }}
+            inputStyle={{ fontSize: 14, fontWeight: 600, color: "#f7931a" }}
+          />
         </div>
         <div>
           <span style={{ fontSize: 14, color: "#555" }}>Your Sub-Affiliates' Earnings: </span>
-          <span style={{ fontSize: 14, fontWeight: 600, color: "#f7931a" }}>0% - 10%</span>
+          <EditableField
+            value={b.commissionSubMin}
+            onChange={(v) => setBybit("commissionSubMin", v)}
+            style={{ fontSize: 14, fontWeight: 600, color: "#f7931a" }}
+            inputStyle={{ fontSize: 14, fontWeight: 600, color: "#f7931a" }}
+          />
+          <span style={{ fontSize: 14, fontWeight: 600, color: "#f7931a" }}> - </span>
+          <EditableField
+            value={b.commissionSubMax}
+            onChange={(v) => setBybit("commissionSubMax", v)}
+            style={{ fontSize: 14, fontWeight: 600, color: "#f7931a" }}
+            inputStyle={{ fontSize: 14, fontWeight: 600, color: "#f7931a" }}
+          />
         </div>
       </div>
     </main>
   );
 }
 
-function StatRow({ label, value, suffix }: { label: string; value: string; suffix?: string }) {
+function StatRow({
+  label,
+  value,
+  suffix,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  suffix?: string;
+  onChange: (v: string) => void;
+}) {
   return (
     <div>
       <div style={{ fontSize: 13, color: "#888", marginBottom: 8 }}>{label}</div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
-        <span style={{ fontSize: 26, fontWeight: 700, color: "#1a1a1a", lineHeight: 1 }}>{value}</span>
+        <EditableField
+          value={value}
+          onChange={onChange}
+          style={{ fontSize: 26, fontWeight: 700, color: "#1a1a1a", lineHeight: 1, display: "block" }}
+          inputStyle={{ fontSize: 26, fontWeight: 700, color: "#1a1a1a" }}
+        />
         {suffix && <span style={{ fontSize: 13, color: "#888" }}>{suffix}</span>}
       </div>
     </div>

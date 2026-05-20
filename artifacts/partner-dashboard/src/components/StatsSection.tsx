@@ -1,7 +1,13 @@
-import { RefreshCw, Info, ChevronDown, Calendar } from "lucide-react";
+import { Info, ChevronDown, Calendar } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import MiniChart from "./MiniChart";
+import EditableField from "./EditableField";
+import { useAppData } from "../context/DataContext";
 
 export default function StatsSection() {
+  const { data, setPartner } = useAppData();
+  const p = data.partner;
+
   return (
     <section style={{ marginBottom: 40 }}>
       {/* Title row */}
@@ -9,7 +15,13 @@ export default function StatsSection() {
         <div>
           <h1 style={{ fontSize: 20, fontWeight: 700, color: "#1a1a1a", marginBottom: 4 }}>Статистика</h1>
           <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#888", fontSize: 12 }}>
-            <span>Последнее обновление: 04.03.2026, 17:57</span>
+            <span>Последнее обновление:&nbsp;</span>
+            <EditableField
+              value={p.lastUpdate}
+              onChange={(v) => setPartner("lastUpdate", v)}
+              style={{ fontSize: 12, color: "#888" }}
+              inputStyle={{ fontSize: 12, color: "#888" }}
+            />
             <RefreshCw size={13} color="#888" style={{ cursor: "pointer" }} />
           </div>
         </div>
@@ -43,11 +55,20 @@ export default function StatsSection() {
           background: "#fff",
           fontSize: 13,
           color: "#333",
-          cursor: "pointer",
         }}>
-          <span>2026-02-02</span>
+          <EditableField
+            value={p.dateFrom}
+            onChange={(v) => setPartner("dateFrom", v)}
+            style={{ fontSize: 13, color: "#333" }}
+            inputStyle={{ fontSize: 13, color: "#333" }}
+          />
           <span style={{ color: "#aaa", margin: "0 2px" }}>→</span>
-          <span>2026-03-03 (UTC+8)</span>
+          <EditableField
+            value={p.dateTo}
+            onChange={(v) => setPartner("dateTo", v)}
+            style={{ fontSize: 13, color: "#333" }}
+            inputStyle={{ fontSize: 13, color: "#333" }}
+          />
           <Calendar size={15} color="#888" style={{ marginLeft: 4 }} />
         </div>
 
@@ -84,35 +105,37 @@ export default function StatsSection() {
           flexDirection: "column",
         }}>
           <LabelWithInfo label="Комиссионные (USDT)" />
-          <div style={{
-            fontSize: 38,
-            fontWeight: 700,
-            color: "#1a1a1a",
-            marginTop: 10,
-            letterSpacing: "-0.02em",
-            lineHeight: 1.1,
-          }}>
-            11,836.00
+          <div style={{ marginTop: 10 }}>
+            <EditableField
+              value={p.commissions}
+              onChange={(v) => setPartner("commissions", v)}
+              style={{
+                fontSize: 38,
+                fontWeight: 700,
+                color: "#1a1a1a",
+                letterSpacing: "-0.02em",
+                lineHeight: 1.1,
+                display: "block",
+              }}
+              inputStyle={{
+                fontSize: 38,
+                fontWeight: 700,
+                color: "#1a1a1a",
+                letterSpacing: "-0.02em",
+                lineHeight: 1.1,
+              }}
+            />
           </div>
           <div style={{ flex: 1, display: "flex", alignItems: "flex-end", marginTop: 16 }}>
             <MiniChart />
           </div>
         </div>
 
-        {/* Объем торговли */}
-        <StatCard label="Объем торговли (USDT)" value="64,654,632.1" />
-
-        {/* Депозит */}
-        <StatCard label="Депозит (USDT)" value="1,418,083.54" />
-
-        {/* Приглашенные */}
-        <StatCard label="Приглашенные" value="2145" />
-
-        {/* Трейдеры */}
-        <StatCard label="Трейдеры" value="1456" />
-
-        {/* Первые сделки */}
-        <StatCard label="Первые сделки" value="985" />
+        <StatCard label="Объем торговли (USDT)" value={p.tradingVolume} onChange={(v) => setPartner("tradingVolume", v)} />
+        <StatCard label="Депозит (USDT)" value={p.deposit} onChange={(v) => setPartner("deposit", v)} />
+        <StatCard label="Приглашенные" value={p.invited} onChange={(v) => setPartner("invited", v)} />
+        <StatCard label="Трейдеры" value={p.traders} onChange={(v) => setPartner("traders", v)} />
+        <StatCard label="Первые сделки" value={p.firstDeals} onChange={(v) => setPartner("firstDeals", v)} />
       </div>
     </section>
   );
@@ -148,7 +171,7 @@ function LabelWithInfo({ label }: { label: string }) {
   );
 }
 
-function StatCard({ label, value }: { label: string; value: string }) {
+function StatCard({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <div style={{
       backgroundColor: "#fff",
@@ -157,15 +180,24 @@ function StatCard({ label, value }: { label: string; value: string }) {
       padding: "16px 20px",
     }}>
       <LabelWithInfo label={label} />
-      <div style={{
-        fontSize: 28,
-        fontWeight: 700,
-        color: "#1a1a1a",
-        marginTop: 10,
-        letterSpacing: "-0.01em",
-        lineHeight: 1.2,
-      }}>
-        {value}
+      <div style={{ marginTop: 10 }}>
+        <EditableField
+          value={value}
+          onChange={onChange}
+          style={{
+            fontSize: 28,
+            fontWeight: 700,
+            color: "#1a1a1a",
+            letterSpacing: "-0.01em",
+            lineHeight: 1.2,
+            display: "block",
+          }}
+          inputStyle={{
+            fontSize: 28,
+            fontWeight: 700,
+            color: "#1a1a1a",
+          }}
+        />
       </div>
     </div>
   );
