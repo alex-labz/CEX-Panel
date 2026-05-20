@@ -3,11 +3,14 @@ import Dashboard from "./pages/Dashboard";
 import BybitDashboard from "./pages/BybitDashboard";
 import BybitMobile from "./pages/BybitMobile";
 import MexcMobile from "./pages/MexcMobile";
+import BitunixMobile from "./pages/BitunixMobile";
+import WeexMobile from "./pages/WeexMobile";
+import BingxMobile from "./pages/BingxMobile";
 import PanelSelector from "./components/PanelSelector";
 import { DataProvider } from "./context/DataContext";
 import "./index.css";
 
-export type PanelId = "partner" | "bybit" | "bybit-mobile" | "mexc-mobile";
+export type PanelId = "partner" | "bybit" | "bybit-mobile" | "mexc-mobile" | "bitunix-mobile" | "weex-mobile" | "bingx-mobile";
 
 const PANEL_KEY = "selected_panel";
 
@@ -34,6 +37,9 @@ function App() {
       {selected === "partner" && <Dashboard onSwitch={handleSwitch} />}
       {selected === "bybit-mobile" && <BybitMobile onSwitch={handleSwitch} />}
       {selected === "mexc-mobile" && <MexcMobile onSwitch={handleSwitch} />}
+      {selected === "bitunix-mobile" && <BitunixMobile onSwitch={handleSwitch} />}
+      {selected === "weex-mobile" && <WeexMobile onSwitch={handleSwitch} />}
+      {selected === "bingx-mobile" && <BingxMobile onSwitch={handleSwitch} />}
     </DataProvider>
   );
 }

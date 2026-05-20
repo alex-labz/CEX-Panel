@@ -51,6 +51,38 @@ interface MobileData {
   transactions: Transaction[];
 }
 
+interface BitunixData {
+  dateFrom: string;
+  dateTo: string;
+  registered: string;
+  myCommission: string;
+  commission: string;
+  firstDeposit: string;
+  beginnerTrader: string;
+  totalIncome: string;
+}
+
+interface WeexData {
+  dateFrom: string;
+  dateTo: string;
+  futuresVolume: string;
+  futuresCommission: string;
+  referrals: string;
+  depositors: string;
+  traders: string;
+  subPartners: string;
+}
+
+interface BingxData {
+  weeklyReport: string;
+  commission: string;
+  commissionChange: string;
+  tradeVolume: string;
+  tradeVolumeChange: string;
+  traders: string;
+  tradersChange: string;
+}
+
 interface MexcData {
   commissionLevel: string;
   pendingWithdrawal: string;
@@ -71,6 +103,9 @@ interface AppData {
   bybit: BybitData;
   mobile: MobileData;
   mexc: MexcData;
+  bitunix: BitunixData;
+  weex: WeexData;
+  bingx: BingxData;
 }
 
 interface DataContextType {
@@ -79,6 +114,9 @@ interface DataContextType {
   setBybit: (key: keyof BybitData, value: string | Transaction[]) => void;
   setMobile: (key: keyof MobileData, value: string | Transaction[]) => void;
   setMexc: (key: keyof MexcData, value: string) => void;
+  setBitunix: (key: keyof BitunixData, value: string) => void;
+  setWeex: (key: keyof WeexData, value: string) => void;
+  setBingx: (key: keyof BingxData, value: string) => void;
   updateBybitTransaction: (id: number, field: keyof Transaction, value: string) => void;
   updateMobileTransaction: (id: number, field: keyof Transaction, value: string) => void;
 }
@@ -146,6 +184,35 @@ const defaultData: AppData = {
     referralsHistory: [0],
     tradingUsersHistory: [0],
   },
+  bitunix: {
+    dateFrom: "2026-02-25",
+    dateTo: "2026-03-26",
+    registered: "29",
+    myCommission: "164",
+    commission: "278",
+    firstDeposit: "25",
+    beginnerTrader: "25",
+    totalIncome: "1,711,307.78",
+  },
+  weex: {
+    dateFrom: "2025-06-01",
+    dateTo: "2025-07-31",
+    futuresVolume: "41180271.06",
+    futuresCommission: "9013.37",
+    referrals: "34",
+    depositors: "18",
+    traders: "17",
+    subPartners: "22",
+  },
+  bingx: {
+    weeklyReport: "(11/24 ~ 11/30)",
+    commission: "972.34",
+    commissionChange: "+25.29%",
+    tradeVolume: "9,898,972.73",
+    tradeVolumeChange: "+9.14%",
+    traders: "53",
+    tradersChange: "-7.01%",
+  },
 };
 
 const DataContext = createContext<DataContextType>({
@@ -154,6 +221,9 @@ const DataContext = createContext<DataContextType>({
   setBybit: () => {},
   setMobile: () => {},
   setMexc: () => {},
+  setBitunix: () => {},
+  setWeex: () => {},
+  setBingx: () => {},
   updateBybitTransaction: () => {},
   updateMobileTransaction: () => {},
 });
@@ -170,6 +240,9 @@ function loadData(): AppData {
         bybit: { ...defaultData.bybit, ...parsed.bybit },
         mobile: { ...defaultData.mobile, ...parsed.mobile },
         mexc: { ...defaultData.mexc, ...parsed.mexc },
+        bitunix: { ...defaultData.bitunix, ...(parsed.bitunix ?? {}) },
+        weex: { ...defaultData.weex, ...(parsed.weex ?? {}) },
+        bingx: { ...defaultData.bingx, ...(parsed.bingx ?? {}) },
       };
     }
   } catch {}
@@ -231,6 +304,30 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const setBitunix = (key: keyof BitunixData, value: string) => {
+    setData((prev) => {
+      const next = { ...prev, bitunix: { ...prev.bitunix, [key]: value } };
+      persist(next);
+      return next;
+    });
+  };
+
+  const setWeex = (key: keyof WeexData, value: string) => {
+    setData((prev) => {
+      const next = { ...prev, weex: { ...prev.weex, [key]: value } };
+      persist(next);
+      return next;
+    });
+  };
+
+  const setBingx = (key: keyof BingxData, value: string) => {
+    setData((prev) => {
+      const next = { ...prev, bingx: { ...prev.bingx, [key]: value } };
+      persist(next);
+      return next;
+    });
+  };
+
   const updateBybitTransaction = (id: number, field: keyof Transaction, value: string) => {
     setData((prev) => {
       const next = {
@@ -264,7 +361,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <DataContext.Provider value={{ data, setPartner, setBybit, setMobile, setMexc, updateBybitTransaction, updateMobileTransaction }}>
+    <DataContext.Provider value={{ data, setPartner, setBybit, setMobile, setMexc, setBitunix, setWeex, setBingx, updateBybitTransaction, updateMobileTransaction }}>
       {children}
     </DataContext.Provider>
   );
