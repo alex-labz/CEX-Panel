@@ -30,11 +30,11 @@ export default function BybitMain() {
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 4 }}>
           <div>
             <h2 style={{ fontSize: 15, fontWeight: 700, color: "#1a1a1a", marginBottom: 6 }}>Account Overview</h2>
-            <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, color: "#888" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, color: "#888", flexWrap: "nowrap", whiteSpace: "nowrap" }}>
               <span>Data from&nbsp;</span>
-              <EditableField value={b.dateFrom} onChange={(v) => setBybit("dateFrom", v)} style={{ fontSize: 12, color: "#888" }} inputStyle={{ fontSize: 12, color: "#888" }} />
+              <EditableField value={b.dateFrom} onChange={(v) => setBybit("dateFrom", v)} style={{ fontSize: 12, color: "#888", whiteSpace: "nowrap" }} inputStyle={{ fontSize: 12, color: "#888" }} />
               <span>&nbsp;-&nbsp;</span>
-              <EditableField value={b.dateTo} onChange={(v) => setBybit("dateTo", v)} style={{ fontSize: 12, color: "#888" }} inputStyle={{ fontSize: 12, color: "#888" }} />
+              <EditableField value={b.dateTo} onChange={(v) => setBybit("dateTo", v)} style={{ fontSize: 12, color: "#888", whiteSpace: "nowrap" }} inputStyle={{ fontSize: 12, color: "#888" }} />
             </div>
           </div>
           <div style={{ display: "flex", gap: 2 }}>

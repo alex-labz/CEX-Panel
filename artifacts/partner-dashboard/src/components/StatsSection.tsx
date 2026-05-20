@@ -55,6 +55,8 @@ export default function StatsSection() {
           background: "#fff",
           fontSize: 13,
           color: "#333",
+          flexWrap: "nowrap",
+          whiteSpace: "nowrap",
         }}>
           <EditableField
             value={p.dateFrom}

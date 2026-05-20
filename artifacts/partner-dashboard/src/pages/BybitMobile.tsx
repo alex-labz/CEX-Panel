@@ -58,13 +58,13 @@ export default function BybitMobile({ onSwitch }: Props) {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4 }}>
             <div>
               <div style={{ fontSize: 14, fontWeight: 700, color: "#1a1a1a", marginBottom: 4 }}>Account Overview</div>
-              <div style={{ fontSize: 12, color: "#888", display: "flex", alignItems: "center", gap: 3 }}>
+              <div style={{ fontSize: 12, color: "#888", display: "flex", alignItems: "center", gap: 3, flexWrap: "nowrap", whiteSpace: "nowrap" }}>
                 <span>Data for&nbsp;</span>
                 <EditableField value={m.dateFrom} onChange={(v) => setMobile("dateFrom", v)}
-                  style={{ fontSize: 12, color: "#888" }} inputStyle={{ fontSize: 12, color: "#888" }} />
+                  style={{ fontSize: 12, color: "#888", whiteSpace: "nowrap" }} inputStyle={{ fontSize: 12, color: "#888" }} />
                 <span>&nbsp;-&nbsp;</span>
                 <EditableField value={m.dateTo} onChange={(v) => setMobile("dateTo", v)}
-                  style={{ fontSize: 12, color: "#888" }} inputStyle={{ fontSize: 12, color: "#888" }} />
+                  style={{ fontSize: 12, color: "#888", whiteSpace: "nowrap" }} inputStyle={{ fontSize: 12, color: "#888" }} />
               </div>
             </div>
             <div style={{ display: "flex", gap: 4 }}>
