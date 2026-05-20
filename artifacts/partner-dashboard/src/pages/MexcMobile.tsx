@@ -111,6 +111,7 @@ export default function MexcMobile({ onSwitch }: Props) {
             onChange={(v) => setMexc("totalCommissions", v)}
             daily={m.dailyChangeCommissions}
             onDailyChange={(v) => setMexc("dailyChangeCommissions", v)}
+            sparkPoints={[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
           />
           <DarkCard
             icon={<Users size={15} color="#666" />}
@@ -119,6 +120,7 @@ export default function MexcMobile({ onSwitch }: Props) {
             onChange={(v) => setMexc("referrals", v)}
             daily={m.dailyChangeReferrals}
             onDailyChange={(v) => setMexc("dailyChangeReferrals", v)}
+            sparkPoints={[2,2,2,2,3,5,8,10,10,10,10,9,8,7,6,5,4,3,2,2]}
           />
           <DarkCard
             icon={<ArrowUpDown size={15} color="#666" />}
@@ -127,6 +129,7 @@ export default function MexcMobile({ onSwitch }: Props) {
             onChange={(v) => setMexc("tradingUsers", v)}
             daily={m.dailyChangeTradingUsers}
             onDailyChange={(v) => setMexc("dailyChangeTradingUsers", v)}
+            sparkPoints={[1,1,1,2,2,3,8,10,10,10,10,10,9,8,8,7,6,5,4,3]}
           />
         </div>
 
@@ -211,13 +214,38 @@ export default function MexcMobile({ onSwitch }: Props) {
   );
 }
 
-function DarkCard({ icon, label, value, onChange, daily, onDailyChange }: {
+function Sparkline({ points }: { points: number[] }) {
+  const w = 110, h = 46;
+  const max = Math.max(...points, 1);
+  const min = Math.min(...points);
+  const range = max - min || 1;
+  const pad = 2;
+  const xs = points.map((_, i) => pad + (i / (points.length - 1)) * (w - pad * 2));
+  const ys = points.map((v) => h - pad - ((v - min) / range) * (h - pad * 2));
+  const d = xs.map((x, i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${ys[i].toFixed(1)}`).join(" ");
+  const fill = `${xs.map((x, i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${ys[i].toFixed(1)}`).join(" ")} L${(w - pad).toFixed(1)},${h} L${pad},${h} Z`;
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ display: "block" }}>
+      <defs>
+        <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={fill} fill="url(#sg)" />
+      <path d={d} fill="none" stroke="#3b82f6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function DarkCard({ icon, label, value, onChange, daily, onDailyChange, sparkPoints }: {
   icon: React.ReactNode;
   label: string;
   value: string;
   onChange: (v: string) => void;
   daily: string;
   onDailyChange: (v: string) => void;
+  sparkPoints: number[];
 }) {
   return (
     <div style={{ backgroundColor: "#141414", borderRadius: 12, padding: "16px", marginBottom: 10, border: "1px solid #222" }}>
@@ -226,23 +254,28 @@ function DarkCard({ icon, label, value, onChange, daily, onDailyChange }: {
         <span style={{ fontSize: 13, color: "#666" }}>{label}</span>
       </div>
       <div style={{ borderBottom: "1px dashed #252525", marginBottom: 12, marginTop: 8 }} />
-      <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }}>
-        <EditableField
-          value={value}
-          onChange={onChange}
-          style={{ fontSize: 20, fontWeight: 600, color: "#fff" }}
-          inputStyle={{ fontSize: 20, fontWeight: 600, color: "#fff", backgroundColor: "#141414" }}
-        />
-        <ChevronRight size={15} color="#555" />
-      </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "#555" }}>
-        <span>Суточное изменение</span>
-        <EditableField
-          value={daily}
-          onChange={onDailyChange}
-          style={{ fontSize: 13, color: "#4ade80" }}
-          inputStyle={{ fontSize: 13, color: "#4ade80", backgroundColor: "#141414" }}
-        />
+      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+        <div>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
+            <EditableField
+              value={value}
+              onChange={onChange}
+              style={{ fontSize: 20, fontWeight: 600, color: "#fff" }}
+              inputStyle={{ fontSize: 20, fontWeight: 600, color: "#fff", backgroundColor: "#141414" }}
+            />
+            <ChevronRight size={15} color="#555" />
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "#555" }}>
+            <span>Суточное изменение</span>
+            <EditableField
+              value={daily}
+              onChange={onDailyChange}
+              style={{ fontSize: 13, color: "#4ade80" }}
+              inputStyle={{ fontSize: 13, color: "#4ade80", backgroundColor: "#141414" }}
+            />
+          </div>
+        </div>
+        <Sparkline points={sparkPoints} />
       </div>
     </div>
   );
