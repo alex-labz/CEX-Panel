@@ -2,11 +2,12 @@ import { useState } from "react";
 import Dashboard from "./pages/Dashboard";
 import BybitDashboard from "./pages/BybitDashboard";
 import BybitMobile from "./pages/BybitMobile";
+import MexcMobile from "./pages/MexcMobile";
 import PanelSelector from "./components/PanelSelector";
 import { DataProvider } from "./context/DataContext";
 import "./index.css";
 
-export type PanelId = "partner" | "bybit" | "bybit-mobile";
+export type PanelId = "partner" | "bybit" | "bybit-mobile" | "mexc-mobile";
 
 const PANEL_KEY = "selected_panel";
 
@@ -32,6 +33,7 @@ function App() {
       {selected === "bybit" && <BybitDashboard onSwitch={handleSwitch} />}
       {selected === "partner" && <Dashboard onSwitch={handleSwitch} />}
       {selected === "bybit-mobile" && <BybitMobile onSwitch={handleSwitch} />}
+      {selected === "mexc-mobile" && <MexcMobile onSwitch={handleSwitch} />}
     </DataProvider>
   );
 }

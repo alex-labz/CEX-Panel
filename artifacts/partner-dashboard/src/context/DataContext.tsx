@@ -51,10 +51,23 @@ interface MobileData {
   transactions: Transaction[];
 }
 
+interface MexcData {
+  commissionLevel: string;
+  pendingWithdrawal: string;
+  totalCommissions: string;
+  dailyChangeCommissions: string;
+  referrals: string;
+  dailyChangeReferrals: string;
+  tradingUsers: string;
+  dailyChangeTradingUsers: string;
+  commissionsValue: string;
+}
+
 interface AppData {
   partner: PartnerData;
   bybit: BybitData;
   mobile: MobileData;
+  mexc: MexcData;
 }
 
 interface DataContextType {
@@ -62,6 +75,7 @@ interface DataContextType {
   setPartner: (key: keyof PartnerData, value: string) => void;
   setBybit: (key: keyof BybitData, value: string | Transaction[]) => void;
   setMobile: (key: keyof MobileData, value: string | Transaction[]) => void;
+  setMexc: (key: keyof MexcData, value: string) => void;
   updateBybitTransaction: (id: number, field: keyof Transaction, value: string) => void;
   updateMobileTransaction: (id: number, field: keyof Transaction, value: string) => void;
 }
@@ -115,6 +129,17 @@ const defaultData: AppData = {
     referralCode: "DWPJ7MR",
     transactions: defaultTransactions,
   },
+  mexc: {
+    commissionLevel: "50%",
+    pendingWithdrawal: "0",
+    totalCommissions: "0,000000",
+    dailyChangeCommissions: "+0",
+    referrals: "0",
+    dailyChangeReferrals: "+0",
+    tradingUsers: "0",
+    dailyChangeTradingUsers: "+0",
+    commissionsValue: "0",
+  },
 };
 
 const DataContext = createContext<DataContextType>({
@@ -122,6 +147,7 @@ const DataContext = createContext<DataContextType>({
   setPartner: () => {},
   setBybit: () => {},
   setMobile: () => {},
+  setMexc: () => {},
   updateBybitTransaction: () => {},
   updateMobileTransaction: () => {},
 });
@@ -137,6 +163,7 @@ function loadData(): AppData {
         partner: { ...defaultData.partner, ...parsed.partner },
         bybit: { ...defaultData.bybit, ...parsed.bybit },
         mobile: { ...defaultData.mobile, ...parsed.mobile },
+        mexc: { ...defaultData.mexc, ...parsed.mexc },
       };
     }
   } catch {}
@@ -175,6 +202,14 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const setMexc = (key: keyof MexcData, value: string) => {
+    setData((prev) => {
+      const next = { ...prev, mexc: { ...prev.mexc, [key]: value } };
+      persist(next);
+      return next;
+    });
+  };
+
   const updateBybitTransaction = (id: number, field: keyof Transaction, value: string) => {
     setData((prev) => {
       const next = {
@@ -208,7 +243,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <DataContext.Provider value={{ data, setPartner, setBybit, setMobile, updateBybitTransaction, updateMobileTransaction }}>
+    <DataContext.Provider value={{ data, setPartner, setBybit, setMobile, setMexc, updateBybitTransaction, updateMobileTransaction }}>
       {children}
     </DataContext.Provider>
   );
