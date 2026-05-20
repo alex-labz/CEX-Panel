@@ -8,15 +8,30 @@ import "./index.css";
 
 export type PanelId = "partner" | "bybit" | "bybit-mobile";
 
+const PANEL_KEY = "selected_panel";
+
 function App() {
-  const [selected, setSelected] = useState<PanelId | null>(null);
+  const [selected, setSelected] = useState<PanelId | null>(() => {
+    const saved = localStorage.getItem(PANEL_KEY);
+    return (saved as PanelId) || null;
+  });
+
+  const handleSelect = (id: PanelId) => {
+    localStorage.setItem(PANEL_KEY, id);
+    setSelected(id);
+  };
+
+  const handleSwitch = () => {
+    localStorage.removeItem(PANEL_KEY);
+    setSelected(null);
+  };
 
   return (
     <DataProvider>
-      {!selected && <PanelSelector onSelect={setSelected} />}
-      {selected === "bybit" && <BybitDashboard onSwitch={() => setSelected(null)} />}
-      {selected === "partner" && <Dashboard onSwitch={() => setSelected(null)} />}
-      {selected === "bybit-mobile" && <BybitMobile onSwitch={() => setSelected(null)} />}
+      {!selected && <PanelSelector onSelect={handleSelect} />}
+      {selected === "bybit" && <BybitDashboard onSwitch={handleSwitch} />}
+      {selected === "partner" && <Dashboard onSwitch={handleSwitch} />}
+      {selected === "bybit-mobile" && <BybitMobile onSwitch={handleSwitch} />}
     </DataProvider>
   );
 }

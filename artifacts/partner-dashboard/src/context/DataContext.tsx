@@ -126,43 +126,85 @@ const DataContext = createContext<DataContextType>({
   updateMobileTransaction: () => {},
 });
 
+const DATA_KEY = "app_data";
+
+function loadData(): AppData {
+  try {
+    const saved = localStorage.getItem(DATA_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved) as AppData;
+      return {
+        partner: { ...defaultData.partner, ...parsed.partner },
+        bybit: { ...defaultData.bybit, ...parsed.bybit },
+        mobile: { ...defaultData.mobile, ...parsed.mobile },
+      };
+    }
+  } catch {}
+  return defaultData;
+}
+
 export function DataProvider({ children }: { children: React.ReactNode }) {
-  const [data, setData] = useState<AppData>(defaultData);
+  const [data, setData] = useState<AppData>(loadData);
+
+  const persist = (next: AppData) => {
+    localStorage.setItem(DATA_KEY, JSON.stringify(next));
+    return next;
+  };
 
   const setPartner = (key: keyof PartnerData, value: string) => {
-    setData((prev) => ({ ...prev, partner: { ...prev.partner, [key]: value } }));
+    setData((prev) => {
+      const next = { ...prev, partner: { ...prev.partner, [key]: value } };
+      persist(next);
+      return next;
+    });
   };
 
   const setBybit = (key: keyof BybitData, value: string | Transaction[]) => {
-    setData((prev) => ({ ...prev, bybit: { ...prev.bybit, [key]: value } }));
+    setData((prev) => {
+      const next = { ...prev, bybit: { ...prev.bybit, [key]: value } };
+      persist(next);
+      return next;
+    });
   };
 
   const setMobile = (key: keyof MobileData, value: string | Transaction[]) => {
-    setData((prev) => ({ ...prev, mobile: { ...prev.mobile, [key]: value } }));
+    setData((prev) => {
+      const next = { ...prev, mobile: { ...prev.mobile, [key]: value } };
+      persist(next);
+      return next;
+    });
   };
 
   const updateBybitTransaction = (id: number, field: keyof Transaction, value: string) => {
-    setData((prev) => ({
-      ...prev,
-      bybit: {
-        ...prev.bybit,
-        transactions: prev.bybit.transactions.map((t) =>
-          t.id === id ? { ...t, [field]: value } : t
-        ),
-      },
-    }));
+    setData((prev) => {
+      const next = {
+        ...prev,
+        bybit: {
+          ...prev.bybit,
+          transactions: prev.bybit.transactions.map((t) =>
+            t.id === id ? { ...t, [field]: value } : t
+          ),
+        },
+      };
+      persist(next);
+      return next;
+    });
   };
 
   const updateMobileTransaction = (id: number, field: keyof Transaction, value: string) => {
-    setData((prev) => ({
-      ...prev,
-      mobile: {
-        ...prev.mobile,
-        transactions: prev.mobile.transactions.map((t) =>
-          t.id === id ? { ...t, [field]: value } : t
-        ),
-      },
-    }));
+    setData((prev) => {
+      const next = {
+        ...prev,
+        mobile: {
+          ...prev.mobile,
+          transactions: prev.mobile.transactions.map((t) =>
+            t.id === id ? { ...t, [field]: value } : t
+          ),
+        },
+      };
+      persist(next);
+      return next;
+    });
   };
 
   return (
